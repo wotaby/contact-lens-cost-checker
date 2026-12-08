@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コンタクト・眼鏡 vs ICL・レーシック 総コスト防衛チェッカー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>コンタクト・眼鏡 vs ICL・レーシック<br>実質5年・10年総コスト＆医療費控除・定期便トラップ防衛チェッカー</h1>
+<p>1day／2week＋ケア用品／定額制／ICL・レーシックの総コストを比較し、損益分岐年数と契約トラップを確認します。入力は端末内（localStorage）にのみ保存されます。</p>
+<h2>入力 <span class="badge">プリセット価格は参考目安（2026年12月時点）・全て手入力で上書き可</span></h2>
+<form id="form" onsubmit="return false">
+<label>比較期間（年・1〜10）<input id="years" type="number" min="1" max="10" step="1"></label>
+<label>装用頻度（週◯日・1〜7）<input id="daysPerWeek" type="number" min="1" max="7" step="1"></label>
+<label>1day 1箱(30枚)価格（円）<input id="price1day" type="number" min="0" step="100"></label>
+<label>2week 年間箱数（6枚入り）<input id="boxes2week" type="number" min="0" step="1"></label>
+<label>2week 1箱価格（円）<input id="price2week" type="number" min="0" step="100"></label>
+<label>ケア用品 月額（円）<input id="care2weekMonthly" type="number" min="0" step="100"></label>
+<label>定額制プリセット
+<select id="subPreset"><option value="mels1day">メルス 1day（6,270円/月）</option><option value="mels2week">メルス 2weekケア付（3,080円/月）</option><option value="custom">カスタム</option></select></label>
+<label>定額制 月額（円）<input id="subMonthly" type="number" min="0" step="10"></label>
+<label>定額制 入会金（円）<input id="subEntry" type="number" min="0" step="100"></label>
+<label>眼科診察 年回数<input id="examPerYear" type="number" min="0" max="12" step="1"></label>
+<label>眼科診察 1回費用（円）<input id="examFee" type="number" min="0" step="100"></label>
+<label>手術の種類
+<select id="surgeryType"><option value="icl">ICL（参考目安 550,000円）</option><option value="lasik">レーシック（参考目安 220,000円）</option></select></label>
+<label>手術 総額（円）<input id="surgeryPrice" type="number" min="0" step="10000"></label>
+<label>課税所得の目安（万円）
+<select id="taxableIncomeMan"><option value="0">0（非課税学生）</option><option value="200">200</option><option value="330">330</option><option value="500">500</option></select></label>
+</form>
+<p><button id="reset" class="secondary" type="button">入力をリセット</button></p>
+<h2>4ルート実質総コスト比較</h2>
+<div id="routes"></div>
+<h2>ICL／レーシック 損益分岐</h2>
+<p id="breakeven"></p>
+<p id="medical"></p>
+<h2>5大トラップ自動アラート</h2>
+<ul id="alerts"></ul>
+<h2>契約・購入前チェックリスト</h2>
+<pre id="checklist"></pre>
+<p><button id="copy" type="button">ワンクリックコピー</button></p>
+<p class="disclaimer">※本ツールは概算シミュレーションであり、医学的診断・税務助言を行うものではありません。価格は「参考目安（2026年12月時点）」で、実際の価格・条件は各店舗・クリニック・公式サイトで確認してください。医療費控除の最終判断は国税庁・税務署・税理士へ。コンタクトレンズは高度管理医療機器のため、必ず眼科医の診察・処方に基づいて使用してください。</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
